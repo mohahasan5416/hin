@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Shop</title>
+<style>
+body{font-family:Arial;background:#f3f4f6}
+.container{
+  max-width:1200px;
+  margin:40px auto;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+}
+.card{
+  background:#fff;
+  border-radius:12px;
+  box-shadow:0 4px 10px rgba(0,0,0,.1);
+  padding:15px;
+  text-align:center;
+}
+.price{color:#2563eb;font-size:20px;font-weight:bold}
+.in{color:#16a34a}
+.out{color:#dc2626}
+</style>
+</head>
+
+<body>
+<h2 style="text-align:center">Shop Products</h2>
+<div class="container" id="products"></div>
+
+<script>
+const products = JSON.parse(localStorage.getItem("products")) || [];
+
+const box=document.getElementById("products");
+products.forEach(p=>{
+  box.innerHTML+=`
+  <div class="card">
+    <h3>${p.name}</h3>
+    <div class="price">$${p.price}</div>
+    <p class="${p.stock>0?'in':'out'}">
+      ${p.stock>0?`In Stock: ${p.stock}`:'Out of Stock'}
+    </p>
+  </div>`;
+});
+</script>
+</body>
+</html>
